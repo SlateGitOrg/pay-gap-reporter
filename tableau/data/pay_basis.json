@@ -1,0 +1,16 @@
+{
+  "basic_components": [
+    "base"
+  ],
+  "complementary_components": [
+    "overtime",
+    "shift_premium",
+    "bonus",
+    "allowance"
+  ],
+  "definition": "gross hourly pay = (basic + complementary) / paid hours; basic = base; complementary = overtime + shift_premium + bonus + allowance; paid hours = regular + overtime hours; gap = (male - female) / male",
+  "reference_year": 2025,
+  "rounding": "hourly values rounded to 6 decimals",
+  "workers_excluded": 8,
+  "workers_priced": 1392
+}

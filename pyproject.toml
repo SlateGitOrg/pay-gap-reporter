@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pay-gap-reporter"
+version = "0.1.0"
+description = "EU pay transparency indicators by worker category, with order-independent quartile ties and an Oaxaca-Blinder test of whether a 5% gap is explained by gender-neutral criteria."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "pay-gap-reporter contributors" }]
+keywords = ["pay-equity", "pay-transparency", "oaxaca-blinder", "tableau", "people-analytics"]
+dependencies = [
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+pay-gap-reporter = "pay_gap_reporter.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pay_gap_reporter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,5 @@
+quartile,band_size,women,men,female_share,male_share,pay_basis
+Q1,348.0,200.272727,147.727273,0.575496,0.424504,gross hourly pay = (basic + complementary) / paid hours; basic = base; complementary = overtime + shift_premium + bonus + allowance; paid hours = regular + overtime hours; gap = (male - female) / male
+Q2,348.0,180.727273,167.272727,0.519331,0.480669,gross hourly pay = (basic + complementary) / paid hours; basic = base; complementary = overtime + shift_premium + bonus + allowance; paid hours = regular + overtime hours; gap = (male - female) / male
+Q3,348.0,111.0,237.0,0.318966,0.681034,gross hourly pay = (basic + complementary) / paid hours; basic = base; complementary = overtime + shift_premium + bonus + allowance; paid hours = regular + overtime hours; gap = (male - female) / male
+Q4,348.0,78.0,270.0,0.224138,0.775862,gross hourly pay = (basic + complementary) / paid hours; basic = base; complementary = overtime + shift_premium + bonus + allowance; paid hours = regular + overtime hours; gap = (male - female) / male

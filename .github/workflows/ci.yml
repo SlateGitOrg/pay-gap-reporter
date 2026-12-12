@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Tests
+        run: pytest -q
+      - name: Generate, export and validate the workbook
+        run: |
+          pay-gap-reporter generate --out "$RUNNER_TEMP/data"
+          pay-gap-reporter export --data "$RUNNER_TEMP/data" --out "$RUNNER_TEMP/tableau"
+          pay-gap-reporter validate-twb "$RUNNER_TEMP/tableau/PayTransparency.twb"
+          pay-gap-reporter validate-twb tableau/PayTransparency.twb
